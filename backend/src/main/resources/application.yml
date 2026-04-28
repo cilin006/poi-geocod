@@ -4,7 +4,7 @@ spring:
 
   # PostgreSQL 数据库配置
   datasource:
-    url: jdbc:postgresql://localhost:5432/poimap?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    url: jdbc:postgresql://localhost:5432/nlmap?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
     username: postgres
     password: postgres
     driver-class-name: org.postgresql.Driver
@@ -33,6 +33,13 @@ mybatis:
   configuration:
     map-underscore-to-camel-case: true
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+# 地理编码配置
+geocoding:
+  # 高德地图 API Key（免费申请：https://lbs.amap.com/）
+  # 替换为你的实际Key
+  amap:
+    key: 你的高德Web服务API Key
 
 # 服务端口
 server:
