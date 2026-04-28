@@ -1,10 +1,6 @@
 package com.demo.nlmap.entity;
 
-import com.baomidou.mybatisplus.annotation.IdType;
-import com.baomidou.mybatisplus.annotation.TableId;
-import com.baomidou.mybatisplus.annotation.TableName;
 import lombok.Data;
-import org.locationtech.jts.geom.Point;
 
 import java.time.LocalDateTime;
 
@@ -12,10 +8,11 @@ import java.time.LocalDateTime;
  * 地图标注实体类
  */
 @Data
-@TableName("map_markers")
 public class MapMarker {
 
-    @TableId(type = IdType.AUTO)
+    /**
+     * 主键ID
+     */
     private Long id;
 
     /**
@@ -32,11 +29,6 @@ public class MapMarker {
      * 详细描述
      */
     private String description;
-
-    /**
-     * 地理坐标点 (PostGIS Point)
-     */
-    private Point location;
 
     /**
      * 纬度
