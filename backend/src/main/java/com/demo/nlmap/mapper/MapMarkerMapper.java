@@ -1,31 +1,43 @@
 package com.demo.nlmap.mapper;
 
-import com.baomidou.mybatisplus.core.mapper.BaseMapper;
 import com.demo.nlmap.entity.MapMarker;
-import org.apache.ibatis.annotations.Mapper;
-import org.apache.ibatis.annotations.Param;
-import org.apache.ibatis.annotations.Select;
+import org.apache.ibatis.annotations.*;
 
 import java.util.List;
-import java.util.Map;
 
 @Mapper
-public interface MapMarkerMapper extends BaseMapper<MapMarker> {
+public interface MapMarkerMapper {
 
-    /**
-     * 查找指定范围内的标注
-     */
-    @Select("SELECT id, name, type, description, ST_X(location::geometry) as longitude, " +
-            "ST_Y(location::geometry) as latitude, address, city, raw_input, create_time " +
+    @Insert("INSERT INTO map_markers (name, type, description, latitude, longitude, address, city, raw_input, create_time, update_time) " +
+            "VALUES (#{name}, #{type}, #{description}, #{latitude}, #{longitude}, #{address}, #{city}, #{rawInput}, #{createTime}, #{updateTime})")
+    @Options(useGeneratedKeys = true, keyProperty = "id")
+    int insert(MapMarker marker);
+
+    @Select("SELECT * FROM map_markers WHERE id = #{id}")
+    MapMarker findById(@Param("id") Long id);
+
+    @Select("SELECT * FROM map_markers ORDER BY create_time DESC")
+    List<MapMarker> findAll();
+
+    @Delete("DELETE FROM map_markers WHERE id = #{id}")
+    int deleteById(@Param("id") Long id);
+
+    @Select("SELECT id, name, type, description, latitude, longitude, address, city, raw_input, create_time, update_time " +
             "FROM map_markers " +
-            "WHERE ST_DWithin(location::geometry, ST_SetSRID(ST_MakePoint(#{lng}, #{lat}), 4326)::geography, #{radius})")
-    List<Map<String, Object>> findWithinRadius(@Param("lat") Double lat, @Param("lng") Double lng, @Param("radius") Double radius);
+            "WHERE ST_DWithin(location::geography, ST_SetSRID(ST_MakePoint(#{lng}, #{lat}), 4326)::geography, #{radius})")
+    @Results({
+        @Result(property = "rawInput", column = "raw_input"),
+        @Result(property = "createTime", column = "create_time"),
+        @Result(property = "updateTime", column = "update_time")
+    })
+    List<MapMarker> findWithinRadius(@Param("lat") Double lat, @Param("lng") Double lng, @Param("radius") Double radius);
 
-    /**
-     * 查找指定城市的所有标注
-     */
-    @Select("SELECT id, name, type, description, ST_X(location::geometry) as longitude, " +
-            "ST_Y(location::geometry) as latitude, address, city, raw_input, create_time " +
+    @Select("SELECT id, name, type, description, latitude, longitude, address, city, raw_input, create_time, update_time " +
             "FROM map_markers WHERE city = #{city}")
-    List<Map<String, Object>> findByCity(@Param("city") String city);
+    @Results({
+        @Result(property = "rawInput", column = "raw_input"),
+        @Result(property = "createTime", column = "create_time"),
+        @Result(property = "updateTime", column = "update_time")
+    })
+    List<MapMarker> findByCity(@Param("city") String city);
 }

@@ -8,16 +8,9 @@ import org.apache.hc.client5.http.classic.methods.HttpGet;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpClient;
 import org.apache.hc.client5.http.impl.classic.CloseableHttpResponse;
 import org.apache.hc.client5.http.impl.classic.HttpClients;
-import org.apache.hc.core5.net.URIEncodedPath;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 /**
  * 地理编码服务
@@ -70,7 +63,7 @@ public class GeocodingService {
         PRESET_COORDINATES.put("宁波", new double[]{29.8683, 121.5440});
         PRESET_COORDINATES.put("济南", new double[]{36.6512, 117.1201});
         PRESET_COORDINATES.put("哈尔滨", new double[]{45.8038, 126.5340});
-        RESERVED_COORDINATES.put("天津", new double[]{39.3434, 117.3616});
+        PRESET_COORDINATES.put("天津", new double[]{39.3434, 117.3616});
         PRESET_COORDINATES.put("福州", new double[]{26.0753, 119.2965});
         PRESET_COORDINATES.put("石家庄", new double[]{38.0428, 114.5149});
         PRESET_COORDINATES.put("合肥", new double[]{31.8206, 117.2272});
