@@ -176,9 +176,17 @@ function initMap() {
   map = L.map('map').setView([39.9042, 116.4074], 12)
 
   // 添加底图
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+ /* L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
     attribution: '© OpenStreetMap'
-  }).addTo(map)
+  }).addTo(map)*/
+  
+ L.tileLayer('https://webrd0{s}.is.autonavi.com/appmaptile?lang=zh_cn&size=1&scale=1&style=8&x={x}&y={y}&z={z}', {
+  subdomains: ['1','2','3','4'], // 子域名负载均衡
+  maxZoom: 18,
+  attribution: '&copy; <a href="https://ditu.amap.com/">高德地图</a>'
+}).addTo(map);
+  
+  
 
   // 创建标注图层组
   markerLayer = L.layerGroup().addTo(map)

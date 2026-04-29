@@ -27,7 +27,7 @@ public class GeocodingService {
     // 高德地图 API Key（需要去高德开放平台申请：https://lbs.amap.com/）
     // 免费版每日5000次调用额度
     @Value("${geocoding.amap.key:}")
-    private String amapKey;
+    private String amapKey ;
 
     // 高德地图地理编码API地址
     private static final String AMAP_GEOCODE_URL = "https://restapi.amap.com/v3/geocode/geo";
@@ -110,7 +110,7 @@ public class GeocodingService {
                 return PRESET_COORDINATES.get(key);
             }
         }
-
+       
         // 2. 如果配置了高德API Key，使用高德服务
         if (amapKey != null && !amapKey.trim().isEmpty()) {
             try {

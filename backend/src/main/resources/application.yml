@@ -4,7 +4,7 @@ spring:
 
   # PostgreSQL 数据库配置
   datasource:
-    url: jdbc:postgresql://localhost:5432/nlmap?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
+    url: jdbc:postgresql://localhost:5432/poimap?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai
     username: postgres
     password: postgres
     driver-class-name: org.postgresql.Driver
